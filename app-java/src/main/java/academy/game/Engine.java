@@ -65,7 +65,6 @@ public class Engine {
         System.out.print("Выберите номер сложности: ");
         String input = reader.nextLine().trim();
         Printer.clearConsole();
-        reader.close();
         if (input.isEmpty()){
             return Level.values()[RANDOM.nextInt(Level.values().length)];
         }
@@ -131,7 +130,6 @@ public class Engine {
             System.out.println("Слово: " + result + "\n");
             System.out.print("Введите букву, которая может содержаться в слове: "+Colors.RESET);
             String userInput = input.nextLine().trim();
-            input.close();
             if (userInput.isEmpty() || userInput.length() != 1){
                 System.out.println(Colors.RED + "ВВЕДИТЕ БУКВУ" + Colors.RESET);
                 try {
@@ -147,16 +145,16 @@ public class Engine {
                 result.setCharAt(pos, c);
             }
         }
-        printer.render();
 
         if (isWin()){
             Printer.winPrint();
+        } else {
+            printer.render();
         }
     }
 
     private String getCategoryFromUser(String[] categories){
         Scanner reader = new Scanner(System.in);
-        reader.close();
         System.out.println("Категории: ");
         for (int i=1; i<=categories.length; i++){
             System.out.println("\t"+i + ". " + categories[i-1]);
