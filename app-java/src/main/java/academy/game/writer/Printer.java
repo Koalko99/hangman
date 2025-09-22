@@ -65,6 +65,16 @@ public class Printer {
         System.out.flush();
     }
 
+    void applyChanges(boolean[][] arr){
+        for (int i=0; i<15; i++){
+            for (int j=0; j<25; j++){
+                if (arr[i][j]) {
+                    matrix[i][j] = arr[i][j];
+                }
+            }
+        }
+    }
+
     public void render(){
         clearConsole();
         String color = "";
@@ -72,51 +82,51 @@ public class Printer {
             case EASY:
                 switch (this.hangman.getCountIncorrectAnswers()){
                     case 1:
-                        firstPartOfPillar();
+                        applyChanges(firstPartOfPillar());
                         color = Colors.GREEN;
                         break;
                     case 2:
-                        secondPartOfPillar();
+                        applyChanges(secondPartOfPillar());
                         color = Colors.GREEN;
                         break;
                     case 3:
-                        firstPartOfBeam();
+                        applyChanges(firstPartOfBeam());
                         color = Colors.GREEN;
                         break;
                     case 4:
-                        secondPartOfBeam();
+                        applyChanges(secondPartOfBeam());
                         color = Colors.YELLOW;
                         break;
                     case 5:
-                        firstPartOfRope();
+                        applyChanges(firstPartOfRope());
                         color = Colors.YELLOW;
                         break;
                     case 6:
-                        secondPartOfRope();
+                        applyChanges(secondPartOfRope());
                         color = Colors.YELLOW;
                         break;
                     case 7:
-                        head();
+                        applyChanges(head());
                         color = Colors.ORANGE;
                         break;
                     case 8:
-                        body();
+                        applyChanges(body());
                         color = Colors.ORANGE;
                         break;
                     case 9:
-                        rightHand();
+                        applyChanges(rightHand());
                         color = Colors.ORANGE;
                         break;
                     case 10:
-                        leftHand();
+                        applyChanges(leftHand());
                         color = Colors.RED;
                         break;
                     case 11:
-                        rightLeg();
+                        applyChanges(rightLeg());
                         color = Colors.RED;
                         break;
                     case 12:
-                        leftLeg();
+                        applyChanges(leftLeg());
                         color = Colors.RED;
                         break;
                 }
@@ -124,39 +134,39 @@ public class Printer {
             case MEDIUM:
                 switch (this.hangman.getCountIncorrectAnswers()){
                     case 1:
-                        firstPartOfPillar();
-                        secondPartOfPillar();
+                        applyChanges(firstPartOfPillar());
+                        applyChanges(secondPartOfPillar());
                         color = Colors.GREEN;
                         break;
                     case 2:
-                        firstPartOfBeam();
-                        secondPartOfBeam();
+                        applyChanges(firstPartOfBeam());
+                        applyChanges(secondPartOfBeam());
                         color = Colors.GREEN;
                         break;
                     case 3:
-                        firstPartOfRope();
-                        secondPartOfRope();
+                        applyChanges(firstPartOfRope());
+                        applyChanges(secondPartOfRope());
                         color = Colors.YELLOW;
                         break;
                     case 4:
-                        head();
-                        body();
+                        applyChanges(head());
+                        applyChanges(body());
                         color = Colors.YELLOW;
                         break;
                     case 5:
-                        rightHand();
+                        applyChanges(rightHand());
                         color = Colors.ORANGE;
                         break;
                     case 6:
-                        leftHand();
+                        applyChanges(leftHand());
                         color = Colors.ORANGE;
                         break;
                     case 7:
-                        rightLeg();
+                        applyChanges(rightLeg());
                         color = Colors.RED;
                         break;
                     case 8:
-                        leftLeg();;
+                        applyChanges(leftLeg());
                         color = Colors.RED;
                         break;
                 }
@@ -164,36 +174,36 @@ public class Printer {
             case HARD:
                 switch (hangman.getCountIncorrectAnswers()){
                     case 0:
-                        firstPartOfPillar();
-                        secondPartOfPillar();
-                        firstPartOfBeam();
-                        secondPartOfBeam();
-                        firstPartOfRope();
-                        secondPartOfRope();
+                        applyChanges(firstPartOfPillar());
+                        applyChanges(secondPartOfPillar());
+                        applyChanges(firstPartOfBeam());
+                        applyChanges(secondPartOfBeam());
+                        applyChanges(firstPartOfRope());
+                        applyChanges(secondPartOfRope());
                         color = Colors.GREEN;
                         break;
                     case 1:
-                        head();
+                        applyChanges(head());
                         color = Colors.GREEN;
                         break;
                     case 2:
-                        body();
+                        applyChanges(body());
                         color = Colors.GREEN;
                         break;
                     case 3:
-                        rightHand();
+                        applyChanges(rightHand());
                         color = Colors.YELLOW;
                         break;
                     case 4:
-                        leftHand();
+                        applyChanges(leftHand());
                         color = Colors.YELLOW;
                         break;
                     case 5:
-                        rightLeg();
+                        applyChanges(rightLeg());
                         color = Colors.RED;
                         break;
                     case  6:
-                        leftLeg();
+                        applyChanges(leftLeg());
                         color = Colors.RED;
                         break;
                 }
@@ -238,82 +248,106 @@ public class Printer {
         System.out.println();
     }
 
-    private void firstPartOfPillar(){
+    private boolean[][] firstPartOfPillar(){
+        boolean[][] m = new boolean[15][25];
         for (int i=1; i<14; i++){
-            matrix[i][4] = true;
-            matrix[i][5] = true;
+            m[i][4] = true;
+            m[i][5] = true;
         }
+        return m;
     }
 
-    private void secondPartOfPillar(){
+    private boolean[][] secondPartOfPillar(){
         int j = 10;
+        boolean[][] m = new boolean[15][25];
         for (int i=1; i<6; i++, j--){
-            matrix[i][j] = true;
-            matrix[i][j+1] = true;
+            m[i][j] = true;
+            m[i][j+1] = true;
         }
+        return m;
     }
 
-    private void firstPartOfBeam(){
+    private boolean[][] firstPartOfBeam(){
+        boolean[][] m = new boolean[15][25];
         for (int i=0; i<13; i++){
-            matrix[0][i] = true;
+            m[0][i] = true;
         }
+        return m;
     }
 
-    private void secondPartOfBeam(){
+    private boolean[][] secondPartOfBeam(){
+        boolean[][] m = new boolean[15][25];
         for (int i=13; i<25; i++){
-            matrix[0][i] = true;
+            m[0][i] = true;
         }
+        return m;
     }
 
-    private void firstPartOfRope(){
-        matrix[1][18] = true;
+    private boolean[][] firstPartOfRope(){
+        boolean[][] m = new boolean[15][25];
+        m[1][18] = true;
+        return m;
     }
 
-    private void secondPartOfRope(){
-        matrix[2][18] = true;
+    private boolean[][] secondPartOfRope(){
+        boolean[][] m = new boolean[15][25];
+        m[2][18] = true;
+        return m;
     }
 
-    private void head(){
+    private boolean[][] head(){
+        boolean[][] m = new boolean[15][25];
         for (int i=17; i<20; i++){
-            matrix[3][i] = true;
-            matrix[5][i] = true;
+            m[3][i] = true;
+            m[5][i] = true;
         }
-        matrix[4][16] = true;
-        matrix[4][20] = true;
+        m[4][16] = true;
+        m[4][20] = true;
+        return m;
     }
 
-    private void body(){
+    private boolean[][] body(){
+        boolean[][] m = new boolean[15][25];
         for (int i=6; i<9; i++){
-            matrix[i][18] = true;
+            m[i][18] = true;
         }
+        return m;
     }
 
-    private void rightHand(){
+    private boolean[][] rightHand(){
+        boolean[][] m = new boolean[15][25];
         int j = 17;
         for (int i=6; i<9; i++, j--){
-            matrix[i][j] = true;
+            m[i][j] = true;
         }
+        return m;
     }
 
-    private void leftHand(){
+    private boolean[][] leftHand(){
+        boolean[][] m = new boolean[15][25];
         int j = 19;
         for (int i=6; i<9; i++, j++){
-            matrix[i][j] = true;
+            m[i][j] = true;
         }
+        return m;
     }
 
-    private void rightLeg(){
+    private boolean[][] rightLeg(){
+        boolean[][] m = new boolean[15][25];
         int j = 17;
         for (int i=9; i<12; i++, j--){
-            matrix[i][j] = true;
+            m[i][j] = true;
         }
+        return m;
     }
 
-    private void leftLeg(){
+    private boolean[][] leftLeg(){
+        boolean[][] m = new boolean[15][25];
         int j = 19;
         for (int i=9; i<12; i++, j++){
-            matrix[i][j] = true;
+            m[i][j] = true;
         }
+        return m;
     }
 
     public static void winPrint(){
