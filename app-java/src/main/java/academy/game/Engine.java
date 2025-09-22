@@ -42,11 +42,12 @@ public class Engine {
             return Colors.RED+"[!] Different word lengths"+Colors.RESET;
         }
         StringBuilder result = new StringBuilder("*".repeat(word.length()));
-
-        for (int i = 0; i < word.length(); i++) {
-            int pos = tryToStaticGuess(word, userWord.charAt(i));
+        StringBuilder wordSB = new StringBuilder(word);
+        for (int i = 0; i < wordSB.length(); i++) {
+            int pos = tryToStaticGuess(wordSB.toString(), userWord.charAt(i));
             if (pos >= 0) {
                 result.setCharAt(i, word.charAt(i));
+                wordSB.setCharAt(i, '#');
             }
         }
 
