@@ -2,23 +2,17 @@ package academy.game;
 
 public class Hangman {
 
-    private byte tryings = 0;
+    private final byte tryings;
     private byte playerTryings = 0;
     private final Level level;
 
     Hangman(Level level) {
         this.level = level;
-        switch (level){
-            case HARD:
-                tryings = 6;
-                break;
-            case MEDIUM:
-                tryings = 8;
-                break;
-            case EASY:
-                tryings = 12;
-                break;
-        }
+        tryings = switch (level){
+            case HARD -> 6;
+            case MEDIUM -> 8;
+            case EASY -> 12;
+        };
     }
 
     public final Level getLevel(){
@@ -40,7 +34,7 @@ public class Hangman {
     }
 
     public final boolean isDead(){
-        return (getCountOfAllTryings()-getCountIncorrectAnswers()) == 0;
+        return this.tryings-this.playerTryings == 0;
     }
 
 

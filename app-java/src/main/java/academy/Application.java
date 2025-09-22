@@ -1,7 +1,6 @@
 package academy;
 
 import academy.game.Engine;
-import academy.game.writer.Printer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -49,19 +48,10 @@ public class Application implements Runnable {
     public void run() {
         AppConfig config = loadConfig();
         LOGGER.atInfo().addKeyValue("config", config).log("Config content");
-
-        // ... logic
         if (IS_TESTING_MODE.test(config.words())) {
             LOGGER.atInfo().log("Non-interactive testing mode enabled");
-            // Используй вызов движка игры вместо хардкода тестовых данных
             var word = config.words()[0];
             var userInput = config.words()[1];
-//            var result = TEST_CASES_DUMMY.getOrDefault(word, UNKNOWN_TEST_WORD).stream()
-//                .filter(entry -> entry.getKey().test(userInput))
-//                .findAny()
-//                .map(Map.Entry::getValue)
-//                .map(Supplier::get)
-//                .orElse("Unknown answer");
             System.out.println(Engine.test(word, userInput));
         } else {
             Engine engine = new Engine();
@@ -71,10 +61,8 @@ public class Application implements Runnable {
     }
 
     private AppConfig loadConfig() {
-        // fill with cli options
         if (configPath == null) return new AppConfig(fontSize, words);
 
-        // use config file if provided
         try {
             return YAML_READER.readValue(configPath, AppConfig.class);
         } catch (IOException e) {
