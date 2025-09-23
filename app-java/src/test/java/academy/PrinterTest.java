@@ -18,7 +18,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.firstPartOfPillar();
         for (int i=0; i<15; i++){
             for (int j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -34,7 +34,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.secondPartOfPillar();
         for (int i=0; i<15; i++){
             for (j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -48,7 +48,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.firstPartOfBeam();
         for (int i=0; i<15; i++){
             for (int j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -62,7 +62,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.secondPartOfBeam();
         for (int i=0; i<15; i++){
             for (int j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -74,7 +74,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.firstPartOfRope();
         for (int i=0; i<15; i++){
             for (int j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -86,7 +86,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.secondPartOfRope();
         for (int i=0; i<15; i++){
             for (int j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -103,7 +103,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.head();
         for (int i=0; i<15; i++){
             for (int j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -117,7 +117,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.body();
         for (int i=0; i<15; i++){
             for (int j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -132,7 +132,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.rightHand();
         for (int i=0; i<15; i++){
             for (j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -147,7 +147,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.leftHand();
         for (int i=0; i<15; i++){
             for (j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -162,7 +162,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.rightLeg();
         for (int i=0; i<15; i++){
             for (j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }
@@ -177,7 +177,7 @@ public class PrinterTest {
         boolean[][] mt = Printer.leftLeg();
         for (int i=0; i<15; i++){
             for (j=0; j<25; j++){
-                assertThat(m[i][j] == mt[i][j]);
+                assertThat(m[i][j]).isEqualTo(mt[i][j]);
             }
         }
     }

@@ -5,6 +5,8 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import java.util.ArrayList;
 
 import academy.game.Engine;
+import academy.game.writer.Colors;
+
 import org.junit.jupiter.api.Test;
 
 public class EngineTest{
@@ -14,7 +16,7 @@ public class EngineTest{
         String word = "окно";
         String userWord = "окно";
         String expectedResult = "окно;POS";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
 
     @Test
@@ -22,7 +24,7 @@ public class EngineTest{
         String word = "саша";
         String userWord = "маша";
         String expectedResult = "*аша;NEG";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
 
     @Test
@@ -30,7 +32,7 @@ public class EngineTest{
         String word = "лось";
         String userWord = "лиса";
         String expectedResult = "л*с*;NEG";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
 
     @Test
@@ -38,15 +40,15 @@ public class EngineTest{
         String word = "код";
         String userWord = "кот";
         String expectedResult = "ко*;NEG";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
 
     @Test
     void nonInteractiveTest5(){
         String word = "дом";
         String userWord = "дома";
-        String expectedResult = "[!] Different word lengths";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        String expectedResult = Colors.RED + "[!] Different word lengths" + Colors.RESET;
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
     
     @Test
@@ -54,7 +56,7 @@ public class EngineTest{
         String word = "конфигурация";
         String userWord = "конфедерация";
         String expectedResult = "конф***рация;NEG";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
     
     @Test
@@ -62,7 +64,7 @@ public class EngineTest{
         String word = "информация";
         String userWord = "деформация";
         String expectedResult = "**формация;NEG";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
     
     @Test
@@ -70,7 +72,7 @@ public class EngineTest{
         String word = "объект";
         String userWord = "объект";
         String expectedResult = "объект;POS";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
     
     @Test
@@ -78,15 +80,15 @@ public class EngineTest{
         String word = "москва";
         String userWord = "россия";
         String expectedResult = "*ос***;NEG";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
     
     @Test
     void nonInteractiveTest10(){
         String word = "пппппп";
         String userWord = "фыаппв";
-        String expectedResult = "***пп*";
-        assertThat(Engine.test(word, userWord).equals(expectedResult));
+        String expectedResult = "***пп*;NEG";
+        assertThat(Engine.test(word, userWord)).isEqualTo(expectedResult);
     }
 
 
@@ -97,7 +99,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{2};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -107,7 +109,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{0};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -117,7 +119,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{-1};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -127,7 +129,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{4};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -137,7 +139,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{1, 3};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -147,7 +149,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{1, 4};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -157,7 +159,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{1, 3};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -167,7 +169,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{5, 9, 12, 16};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -177,7 +179,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{3, 5};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
     @Test
@@ -187,7 +189,7 @@ public class EngineTest{
         ArrayList<Integer> pos = Engine.tryToGuess(word, c);
         int[] srcArray = new int[]{1, 3, 6};
         for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i).equals(srcArray[i]));
+            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
         }
     }
 
