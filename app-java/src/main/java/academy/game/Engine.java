@@ -29,6 +29,7 @@ public class Engine {
         this.hangman = new Hangman(this.level);
     }
 
+    // parse level
     private String levelToStr(Level level) {
         return switch (level) {
             case EASY -> Colors.GREEN+"easy"+Colors.RESET;
@@ -63,7 +64,7 @@ public class Engine {
         String input = reader.nextLine().trim();
         Printer.clearConsole();
         if (input.isEmpty()){
-            return Level.values()[RANDOM.nextInt(Level.values().length)];
+            return Level.values()[RANDOM.nextInt(Level.values().length)]; // random level
         }
         int intDiff = Integer.parseInt(input);
         Level level;
@@ -83,6 +84,7 @@ public class Engine {
         return level;
     }
 
+    // this func return all positions of char in word 
     public static ArrayList<Integer> tryToGuess(String word, char c) {
         ArrayList<Integer> pos = new ArrayList<Integer>();
         char[] chars = word.toCharArray();
@@ -113,6 +115,7 @@ public class Engine {
     }
 
     public void play(){
+
         Scanner input = new Scanner(System.in);
         Printer printer = new Printer(hangman);
         StringBuilder result = new StringBuilder("*".repeat(secretWord.length()));
@@ -121,12 +124,17 @@ public class Engine {
             printer.render();
             System.out.println("Категория: "+this.category);
             System.out.println("Сложность: "+levelToStr(this.level)+"\n");
+
+            // checking attempts count for hint
             if (hangman.getCountOfAllTryings()-hangman.getCountIncorrectAnswers() <= 3){
                 System.out.println(Colors.RED+"Подсказка: "+Colors.RESET+this.hint+"\n");
             }
+
             System.out.println("Слово: " + result + "\n");
             System.out.print("Введите букву, которая может содержаться в слове: "+Colors.RESET);
             String userInput = input.nextLine().trim();
+
+            // cheching for incorrect input
             if (userInput.isEmpty() || userInput.length() != 1){
                 System.out.println(Colors.RED + "ВВЕДИТЕ БУКВУ" + Colors.RESET);
                 try {
@@ -136,10 +144,12 @@ public class Engine {
                 }
                 continue;
             }
+
             char c = userInput.charAt(0);
             ArrayList<Integer> pos = tryToGuess(this.secretWord, c);
             char[] charSecretWord = this.secretWord.toCharArray();
             hangman.isRightGuess(!pos.isEmpty());
+
             if (!pos.isEmpty()){
                 for (int i=0; i<pos.size(); i++){
                     result.setCharAt(pos.get(i), c);
@@ -158,10 +168,12 @@ public class Engine {
 
     private String getCategoryFromUser(String[] categories){
         Scanner reader = new Scanner(System.in);
+        
         System.out.println("Категории: ");
         for (int i=1; i<=categories.length; i++){
             System.out.println("\t"+i + ". " + categories[i-1]);
         }
+       
         System.out.print("Выбери номер категории: ");
         String input = reader.nextLine();
         Printer.clearConsole();
@@ -169,7 +181,9 @@ public class Engine {
         if (input.isEmpty()){
             return categories[RANDOM.nextInt(categories.length)];
         }
+
         int pos = Math.abs(Integer.parseInt(input)-1) % categories.length;
+
         return categories[pos];
     }
 

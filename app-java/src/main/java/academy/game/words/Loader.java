@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Map;
 
 public interface Loader {
-    WordsList WORDS = loadWordsConfig();
+    WordsList WORDS = loadConfig();
 
-    static WordsList loadWordsConfig() {
+    static WordsList loadConfig() {
         ClassLoader classloader = Thread.currentThread().getContextClassLoader();
         var mapper = new ObjectMapper(new JsonFactory()).findAndRegisterModules();
 

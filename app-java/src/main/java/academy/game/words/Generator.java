@@ -12,7 +12,7 @@ public class Generator implements Loader{
 
     public Generator(Level level){
         this.level = level;
-        config = Loader.loadWordsConfig();
+        config = Loader.loadConfig();
     }
 
     public final String[] getCategories(){
