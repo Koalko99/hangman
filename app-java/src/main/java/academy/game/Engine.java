@@ -47,12 +47,8 @@ public class Engine {
         StringBuilder result = new StringBuilder("*".repeat(word.length()));
 
         for (int i = 0; i < word.length(); i++) {
-            char c = userWord.charAt(i);
-            for (int j = 0; j < word.length(); j++) {
-                if (word.charAt(j) == c && result.charAt(j) == '*') {
-                    result.setCharAt(j, c);
-                    break;
-                }
+            if (word.charAt(i) == userWord.charAt(i)) {
+                result.setCharAt(i, word.charAt(i));
             }
         }
 
