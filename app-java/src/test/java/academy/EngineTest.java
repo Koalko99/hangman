@@ -81,9 +81,9 @@ public class EngineTest{
     
     @Test
     void nonInteractiveTest10(){
-        String word = "соловей";
-        String userWord = "";
-        String expectedResult = "[!] Different word lengths";
+        String word = "пппппп";
+        String userWord = "фыаппв";
+        String expectedResult = "***пп*";
         assertThat(Engine.test(word, userWord).equals(expectedResult));
     }
 
