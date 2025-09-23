@@ -248,7 +248,7 @@ public class Printer {
         System.out.println();
     }
 
-    private boolean[][] firstPartOfPillar(){
+    public static boolean[][] firstPartOfPillar(){
         boolean[][] m = new boolean[15][25];
         for (int i=1; i<14; i++){
             m[i][4] = true;
@@ -257,7 +257,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] secondPartOfPillar(){
+    public static boolean[][] secondPartOfPillar(){
         int j = 10;
         boolean[][] m = new boolean[15][25];
         for (int i=1; i<6; i++, j--){
@@ -267,7 +267,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] firstPartOfBeam(){
+    public static boolean[][] firstPartOfBeam(){
         boolean[][] m = new boolean[15][25];
         for (int i=0; i<13; i++){
             m[0][i] = true;
@@ -275,7 +275,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] secondPartOfBeam(){
+    public static boolean[][] secondPartOfBeam(){
         boolean[][] m = new boolean[15][25];
         for (int i=13; i<25; i++){
             m[0][i] = true;
@@ -283,19 +283,19 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] firstPartOfRope(){
+    public static boolean[][] firstPartOfRope(){
         boolean[][] m = new boolean[15][25];
         m[1][18] = true;
         return m;
     }
 
-    private boolean[][] secondPartOfRope(){
+    public static boolean[][] secondPartOfRope(){
         boolean[][] m = new boolean[15][25];
         m[2][18] = true;
         return m;
     }
 
-    private boolean[][] head(){
+    public static boolean[][] head(){
         boolean[][] m = new boolean[15][25];
         for (int i=17; i<20; i++){
             m[3][i] = true;
@@ -306,7 +306,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] body(){
+    public static boolean[][] body(){
         boolean[][] m = new boolean[15][25];
         for (int i=6; i<9; i++){
             m[i][18] = true;
@@ -314,7 +314,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] rightHand(){
+    public static boolean[][] rightHand(){
         boolean[][] m = new boolean[15][25];
         int j = 17;
         for (int i=6; i<9; i++, j--){
@@ -323,7 +323,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] leftHand(){
+    public static boolean[][] leftHand(){
         boolean[][] m = new boolean[15][25];
         int j = 19;
         for (int i=6; i<9; i++, j++){
@@ -332,7 +332,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] rightLeg(){
+    public static boolean[][] rightLeg(){
         boolean[][] m = new boolean[15][25];
         int j = 17;
         for (int i=9; i<12; i++, j--){
@@ -341,7 +341,7 @@ public class Printer {
         return m;
     }
 
-    private boolean[][] leftLeg(){
+    public static boolean[][] leftLeg(){
         boolean[][] m = new boolean[15][25];
         int j = 19;
         for (int i=9; i<12; i++, j++){
@@ -352,7 +352,7 @@ public class Printer {
 
     public static void winPrint(){
         String[] cat = new String[]{
-            "  ⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣶⣄⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+            "  ⠀⠀ ⠀⠀⠀⠀⠀⠀⢠⣿⣶⣄⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
             "  ⠀⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣦⣄⣀⡀⣠⣾⡇⠀⠀⠀⠀",
             "  ⠀⠀⠀⠀⠀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀",
             "  ⠀⠀⠀⢀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠿⢿⣿⣿⡇⠀⠀⠀⠀",
