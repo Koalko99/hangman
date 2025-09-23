@@ -159,10 +159,12 @@ public class Engine {
             }
         }
 
+        printer.render();
         if (isWin()){
+            System.out.println("Категория: "+this.category);
+            System.out.println("Сложность: "+levelToStr(this.level)+"\n");
+            System.out.println("Слово: "+ Colors.GREEN + result + Colors.RESET+"\n");
             Printer.winPrint();
-        } else {
-            printer.render();
         }
     }
 
