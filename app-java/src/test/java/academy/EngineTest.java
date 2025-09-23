@@ -2,6 +2,8 @@ package academy;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
+import java.util.ArrayList;
+
 import academy.game.Engine;
 import org.junit.jupiter.api.Test;
 
@@ -92,61 +94,101 @@ public class EngineTest{
     void charPositionTest1(){
         String word = "борода";
         char c = 'р';
-        assertThat(Engine.tryToStaticGuess(word, c) == 2);
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{2};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest2(){
         String word = "шкаф";
         char c = 'ш';
-        assertThat(Engine.tryToStaticGuess(word, c) == 0);
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{0};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest3(){
         String word = "даша";
         char c = 'ю';
-        assertThat(Engine.tryToStaticGuess(word, c) == -1);
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{-1};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest4(){
         String word = "компьютер";
         char c = 'ь';
-        assertThat(Engine.tryToStaticGuess(word, c) == 4);
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{4};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest5(){
         String word = "ники";
         char c = 'и';
-        assertThat(Engine.tryToStaticGuess(word, c) == 1);
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{1, 3};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest6(){
         String word = "лабрадор";
-        char c = 'д';
-        assertThat(Engine.tryToStaticGuess(word, c) == 5);
+        char c = 'а';
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{1, 4};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest7(){
         String word = "телефон";
-        char c = 'а';
-        assertThat(Engine.tryToStaticGuess(word, c) == -1);
+        char c = 'е';
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{1, 3};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest8(){
         String word = "электроперфоратор";
-        char c = 'ф';
-        assertThat(Engine.tryToStaticGuess(word, c) == 10);
+        char c = 'р';
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{5, 9, 12, 16};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest9(){
         String word = "позиция";
-        char c = 'я';
-        assertThat(Engine.tryToStaticGuess(word, c) == 6);
+        char c = 'и';
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{3, 5};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
     @Test
     void charPositionTest10(){
         String word = "загадка";
         char c = 'а';
-        assertThat(Engine.tryToStaticGuess(word, c) == 1);
+        ArrayList<Integer> pos = Engine.tryToGuess(word, c);
+        int[] srcArray = new int[]{1, 3, 6};
+        for (int i=0; i<pos.size(); i++){
+            assertThat(pos.get(i).equals(srcArray[i]));
+        }
     }
 
 

@@ -3,6 +3,8 @@ package academy.game;
 import academy.game.words.Generator;
 import academy.game.writer.Colors;
 import academy.game.writer.Printer;
+
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -39,24 +41,23 @@ public class Engine {
     // for non-interactive mode
     public static String test(String word, String userWord) {
         if (word.length() != userWord.length()) {
-            return Colors.RED+"[!] Different word lengths"+Colors.RESET;
+            return Colors.RED + "[!] Different word lengths" + Colors.RESET;
         }
+
         StringBuilder result = new StringBuilder("*".repeat(word.length()));
-        StringBuilder wordSB = new StringBuilder(word);
-        for (int i = 0; i < wordSB.length(); i++) {
-            int pos = tryToStaticGuess(wordSB.toString(), userWord.charAt(i));
-            if (pos >= 0) {
-                result.setCharAt(i, word.charAt(i));
-                wordSB.setCharAt(i, '#');
+
+        for (int i = 0; i < word.length(); i++) {
+            char c = userWord.charAt(i);
+            for (int j = 0; j < word.length(); j++) {
+                if (word.charAt(j) == c && result.charAt(j) == '*') {
+                    result.setCharAt(j, c);
+                    break;
+                }
             }
         }
 
         result.append(word.equalsIgnoreCase(userWord) ? ";POS" : ";NEG");
         return result.toString();
-    }
-
-    public static int tryToStaticGuess(String word, char c){
-        return word.toLowerCase().indexOf(Character.toLowerCase(c));
     }
 
     private static Level getLevelFromUser(){
@@ -86,14 +87,14 @@ public class Engine {
         return level;
     }
 
-    public final int tryToGuess(char c) {
-        int pos = this.secretWord.toLowerCase().indexOf(Character.toLowerCase(c));
-        char[] chars = this.secretWord.toCharArray();
-        if (pos>=0) {
-            chars[pos] = '#';
-            this.secretWord = new String(chars);
+    public static ArrayList<Integer> tryToGuess(String word, char c) {
+        ArrayList<Integer> pos = new ArrayList<Integer>();
+        char[] chars = word.toCharArray();
+        for (int i=0; i<chars.length; i++){
+            if (chars[i] == c){
+                pos.add(i);
+            }
         }
-        this.hangman.isRightGuess(pos >= 0);
 
         return pos;
     }
@@ -140,9 +141,15 @@ public class Engine {
                 continue;
             }
             char c = userInput.charAt(0);
-            int pos = tryToGuess(c);
-            if (pos>=0){
-                result.setCharAt(pos, c);
+            ArrayList<Integer> pos = tryToGuess(this.secretWord, c);
+            char[] charSecretWord = this.secretWord.toCharArray();
+            hangman.isRightGuess(!pos.isEmpty());
+            if (!pos.isEmpty()){
+                for (int i=0; i<pos.size(); i++){
+                    result.setCharAt(pos.get(i), c);
+                    charSecretWord[pos.get(i)] = '#';
+                }
+                this.secretWord = new String(charSecretWord);
             }
         }
 
