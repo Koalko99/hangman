@@ -1,13 +1,30 @@
 package academy.game.writer;
 
-public class Colors {
-    public static final String RESET = "\033[0m";
+public enum Colors {
+    RESET("\033[0m"),
+    ECHO_RED("\033[5;31m"),
+    BLACK("\033[0;30m"),
+    RED("\033[0;31m"),
+    ORANGE("\033[38;5;208m"),
+    GREEN("\033[0;32m"),
+    YELLOW("\033[0;33m");
 
-    public static final String ECHO_RED = "\033[5;31m";
+    private final String code;
 
-    public static final String BLACK = "\033[0;30m";
-    public static final String RED = "\033[0;31m";
-    public static final String ORANGE = "\033[38;5;208m";
-    public static final String GREEN = "\033[0;32m";
-    public static final String YELLOW = "\033[0;33m";
+    Colors(String code) {
+        this.code = code;
+    }
+
+    public String code() {
+        return code;
+    }
+
+    @Override
+    public String toString() {
+        return code;
+    }
+
+    public String apply(String text) {
+        return code + text + RESET.code;
+    }
 }

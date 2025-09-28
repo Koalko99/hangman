@@ -4,22 +4,23 @@ import academy.game.Level;
 import java.util.List;
 import java.util.Random;
 
-public class Generator implements Loader{
+public class Generator {
 
-    private final Level level;
-    private final WordsList config;
-    private final Random RANDOM = new Random(System.currentTimeMillis());
+    private Level level;
+    private WordsList config;
+    private Random RANDOM = new Random(System.currentTimeMillis());
 
     public Generator(Level level){
         this.level = level;
-        config = Loader.loadConfig();
+        JsonLoader loader = new JsonLoader();
+        config = loader.loadConfig();
     }
 
-    public final String[] getCategories(){
+    public String[] getCategories(){
         return config.categories().keySet().toArray(new String[0]);
     }
 
-    final String[] getWords(String category){
+    String[] getWords(String category){
         List<Word> diff;
         Category cat = config.categories().get(category);
         switch (level){
@@ -38,7 +39,7 @@ public class Generator implements Loader{
         return diff.stream().map(Word::word).toArray(String[]::new);
     }
 
-    public final String getHint(String category, String word) {
+    public String getHint(String category, String word) {
         List<Word> diff;
         Category cat = config.categories().get(category);
         String wordHint = null;
@@ -64,7 +65,7 @@ public class Generator implements Loader{
         return wordHint;
     }
 
-    public final String getRandomWord(String category) {
+    public String getRandomWord(String category) {
         String[] words = getWords(category);
         return words[RANDOM.nextInt(words.length)];
     }

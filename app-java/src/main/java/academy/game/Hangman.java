@@ -15,8 +15,8 @@ public class Hangman {
         };
     }
 
-    public final Level getLevel(){
-        return this.level;
+    public Level getLevel(){
+        return level;
     }
 
     void isRightGuess(boolean ans){
@@ -32,15 +32,15 @@ public class Hangman {
         }
     }
 
-    public final int getCountIncorrectAnswers(){
+    public int getCountIncorrectAnswers(){
         return incorrectAttempts;
     }
 
-    public final int getCountOfAllTryings(){
+    public int getCountOfAllTryings(){
         return attempts;
     }
 
-    public final boolean isDead(){
+    public boolean isDead(){
         return attempts-incorrectAttempts == 0;
     }
 
