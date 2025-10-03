@@ -120,10 +120,8 @@ public class EngineTest{
         char c = 'ю';
         Engine engine = new Engine(word);
         ArrayList<Integer> pos = engine.tryToGuess(c);
-        int[] srcArray = new int[]{-1};
-        for (int i=0; i<pos.size(); i++){
-            assertThat(pos.get(i)).isEqualTo(srcArray[i]);
-        }
+        ArrayList<Integer> srcArray = new ArrayList<Integer>();
+        assertThat(pos).isEqualTo(srcArray);
     }
     @Test
     void charPositionTest4(){
