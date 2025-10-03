@@ -20,7 +20,7 @@ public class Generator {
         return config.categories().keySet().toArray(new String[0]);
     }
 
-    String[] getWords(String category){
+    private String[] getWords(String category){
         List<Word> diff;
         Category cat = config.categories().get(category);
         switch (level){
